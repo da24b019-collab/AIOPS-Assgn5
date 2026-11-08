@@ -1,0 +1,10 @@
+$ python partC/autoscale_demo.py
+candidate autoscaling_config = {'min_replicas': 1, 'initial_replicas': 1, 'max_replicas': 3, 'target_ongoing_requests': 2, 'upscale_delay_s': 5, 'downscale_delay_s': 30}
+t= 0s under load (8 clients, 20 ms extra work): EtaModel_v2 replicas={'RUNNING': 1}
+t= 5s under load (8 clients, 20 ms extra work): EtaModel_v2 replicas={'RUNNING': 1}
+t=10s under load (8 clients, 20 ms extra work): EtaModel_v2 replicas={'RUNNING': 2}
+t=15s under load (8 clients, 20 ms extra work): EtaModel_v2 replicas={'RUNNING': 2}
+t=20s under load (8 clients, 20 ms extra work): EtaModel_v2 replicas={'RUNNING': 3}
+load stopped: {'RUNNING': 3}
+40 s after load stopped: {'RUNNING': 1}
+

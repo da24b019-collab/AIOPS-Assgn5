@@ -1,0 +1,70 @@
+### Registry table
+$ python partB/eta_mlflow.py table
+version  bundle  alias
+      1      v1  prod
+      2      v2  candidate
+
+$ python partB/eta_mlflow.py gate
+{
+  "criteria": {
+    "mae_gain": true,
+    "latency_p95": true,
+    "slice_rush_ok": true,
+    "slice_rain_ok": true
+  },
+  "promote": true,
+  "details": {
+    "rel_mae_gain": 0.4894,
+    "min_rel_gain": 0.03,
+    "cand_p95_ms": 2.454,
+    "max_p95_ms": 10.0,
+    "rush_rel_change": -0.564,
+    "rain_rel_change": -0.4592,
+    "max_slice_regression": 0.05
+  },
+  "prod_metrics": {
+    "mae": 11.955,
+    "mae_rush": 19.68,
+    "mae_rain": 11.623,
+    "p95_ms": 3.34
+  },
+  "cand_metrics": {
+    "mae": 6.105,
+    "mae_rush": 8.58,
+    "mae_rain": 6.285,
+    "p95_ms": 2.454
+  }
+}
+
+$ python partB/eta_mlflow.py gate --min-rel-gain 0.60
+{
+  "criteria": {
+    "mae_gain": false,
+    "latency_p95": true,
+    "slice_rush_ok": true,
+    "slice_rain_ok": true
+  },
+  "promote": false,
+  "details": {
+    "rel_mae_gain": 0.4894,
+    "min_rel_gain": 0.6,
+    "cand_p95_ms": 4.748,
+    "max_p95_ms": 10.0,
+    "rush_rel_change": -0.564,
+    "rain_rel_change": -0.4592,
+    "max_slice_regression": 0.05
+  },
+  "prod_metrics": {
+    "mae": 11.955,
+    "mae_rush": 19.68,
+    "mae_rain": 11.623,
+    "p95_ms": 3.628
+  },
+  "cand_metrics": {
+    "mae": 6.105,
+    "mae_rush": 8.58,
+    "mae_rain": 6.285,
+    "p95_ms": 4.748
+  }
+}
+

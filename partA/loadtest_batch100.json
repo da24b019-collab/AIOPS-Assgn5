@@ -1,0 +1,15 @@
+[
+  {
+    "concurrency": 1,
+    "requests": 911,
+    "rps": 227.8,
+    "p50_ms": 4.1,
+    "p95_ms": 6.8,
+    "p99_ms": 8.2,
+    "errors": 0,
+    "replicas": 1,
+    "versions": {
+      "v1": 911
+    }
+  }
+]

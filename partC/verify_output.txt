@@ -1,0 +1,27 @@
+$ python partC/verify_ray.py
+Ray cluster resources: {'node:192.168.0.176': 1.0, 'object_store_memory': 1477418188.0, 'CPU': 2.0, 'memory': 3447309108.0, 'node:__internal_head__': 1.0}
+
+=== deploy with weight = 0.2 ===
+  EtaModel_v1  status=DeploymentStatus.HEALTHY  replicas={'RUNNING': 2}
+  EtaModel_v2  status=DeploymentStatus.HEALTHY  replicas={'RUNNING': 1}
+  Router       status=DeploymentStatus.HEALTHY  replicas={'RUNNING': 1}
+  CPU per replica: router=0.25, model=0.25; max total = 1.5 CPUs
+  candidate autoscaling_config = {'min_replicas': 1, 'initial_replicas': 1, 'max_replicas': 3, 'target_ongoing_requests': 2, 'upscale_delay_s': 5, 'downscale_delay_s': 30}
+
+(a) customers on v2: 203/1000 = 0.203  (target 0.20 +/- 0.04)
+    PASS (and all 1000 match eta_ray.choose_arm computed locally)
+
+(b) 200 customers called again: 0 changed arm (v2 in sample: 43)
+    PASS
+
+(c) after serve.delete + redeploy (replica before {'v2-pid469924'}, after {'v2-pid471713'}): 0/1000 changed arm
+    PASS
+
+(d) weight 0.2 -> 0.5: v2 share now 0.513; 0/203 former v2 customers moved back to v1; 310 customers newly moved v1 -> v2
+    PASS
+
+(e) X-Beta: 1 for 50 customers normally on v1 -> arms {'v2': 50}
+    PASS (without the header the same customers still get v1)
+
+ALL FIVE CHECKS PASSED
+

@@ -1,0 +1,26 @@
+### 200 single-row requests from data/eta_fresh.csv sent to both servers
+$ python partB/eta_mlflow.py shadow
+{
+  "requests": 200,
+  "versions_seen": [
+    [
+      "candidate",
+      "v2"
+    ],
+    [
+      "prod",
+      "v1"
+    ]
+  ],
+  "mean_abs_diff_min": 9.48,
+  "pct_diff_over_10_min": 35.0,
+  "max_abs_diff_min": 51.7,
+  "cand_closer_to_truth_when_diff_over_10_pct": 88.6,
+  "prod_mae_on_these_rows": 11.42,
+  "cand_mae_on_these_rows": 6.11,
+  "prod_p95_ms": 10.07,
+  "cand_p95_ms": 9.78,
+  "prod_p50_ms": 6.43,
+  "cand_p50_ms": 5.99
+}
+

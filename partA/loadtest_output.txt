@@ -1,0 +1,29 @@
+### v1, one uvicorn worker, batch 1
+$ python load_test.py --url http://127.0.0.1:8000/v1/models/eta:predict --data data/eta_sample.csv --concurrency 1 2 4 8 16 24 32 --duration 4 --out partA/loadtest_results.json
+ concurrency  requests   rps  p50_ms  p95_ms  p99_ms  errors  replicas     versions
+           1       904 226.0     4.2     5.4     8.5       0         1  {'v1': 904}
+           2       833 208.2     9.1    13.9    19.4       0         1  {'v1': 833}
+           4       578 144.5    25.2    48.6    62.4       0         1  {'v1': 578}
+           8       909 227.2    31.5    59.1    71.8       0         1  {'v1': 909}
+          16      1003 250.8    61.4    97.8   108.6       0         1 {'v1': 1003}
+          24       974 243.5    95.3   137.6   240.5       0         1  {'v1': 974}
+          32       841 210.2   148.4   223.7   251.4       0         1  {'v1': 841}
+
+$ python load_test.py --url http://127.0.0.1:8000/v1/models/eta:predict --data data/eta_sample.csv --concurrency 1 --duration 4 --batch 1 --out partA/loadtest_batch1.json
+ concurrency  requests   rps  p50_ms  p95_ms  p99_ms  errors  replicas     versions
+           1      1015 253.8     3.7     5.9     7.8       0         1 {'v1': 1015}
+
+$ python load_test.py --url http://127.0.0.1:8000/v1/models/eta:predict --data data/eta_sample.csv --concurrency 1 --duration 4 --batch 100 --out partA/loadtest_batch100.json
+ concurrency  requests   rps  p50_ms  p95_ms  p99_ms  errors  replicas    versions
+           1       911 227.8     4.1     6.8     8.2       0         1 {'v1': 911}
+
+$ python load_test.py --url http://127.0.0.1:8000/v1/models/eta:predict --data data/eta_sample.csv --concurrency 1 2 4 8 16 24 32 --duration 4 --out partA/loadtest_2workers.json
+ concurrency  requests   rps  p50_ms  p95_ms  p99_ms  errors  replicas     versions
+           1      1077 269.2     3.4     6.1     8.0       0         1 {'v1': 1077}
+           2      1107 276.8     7.1    10.9    13.4       0         1 {'v1': 1107}
+           4      1687 421.8     9.4    17.5    21.0       0         1 {'v1': 1687}
+           8      1828 457.0    16.9    24.8    31.0       0         1 {'v1': 1828}
+          16      1844 461.0    34.0    53.0    66.3       0         1 {'v1': 1844}
+          24      1897 474.2    49.2    72.7    87.6       0         1 {'v1': 1897}
+          32      1845 461.2    68.3    95.0   116.0       0         1 {'v1': 1845}
+

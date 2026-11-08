@@ -1,0 +1,15 @@
+$ python partD/smoke_on_ray.py
+$ python partD/smoke_eta.py --url http://127.0.0.1:8000/v1/models/eta:predict --expect-version v2 --customer-id smoke-1 --beta   (against the Part C Ray app)
+[PASS] 1 health endpoint                      status 200 {"status":"ok","candidate_weight":0.1}
+[PASS] 2 valid request -> plausible ETA       prediction 66.8 min
+[PASS] 3 expected model version               expected v2, got v2
+[PASS] 4 batch == single, same order          batch [25.2, 115.9, 47.4] vs single [25.2, 115.9, 47.4]
+[PASS] 5 sanity: longer distance not faster   distance_km [5.0, 20.0, 60.0, 120.0] -> ETA [28.1, 66.8, 147.3, 264.7]
+[PASS] 6 sanity: more traffic not faster      traffic_index [0.0, 0.5, 1.0] -> ETA [56.5, 72.1, 92.5]
+[PASS] 7 sanity: more stops not faster        n_stops [1, 8, 20] -> ETA [53.1, 79.0, 128.8]
+[PASS] 8 invalid input -> 422                 status 422
+[PASS] 9 latency p95                          p95 16.8 ms (limit 80.0 ms)
+
+9/9 checks passed -> RELEASE ALLOWED
+exit code: 0
+

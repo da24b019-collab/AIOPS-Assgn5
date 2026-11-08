@@ -1,0 +1,28 @@
+### expected: all pass, exit code 0
+$ python partD/smoke_eta.py --url http://127.0.0.1:8000/v1/models/eta:predict --expect-version v1
+[PASS] 1 health endpoint                      status 200 {"status":"ok","model_version":"v1"}
+[PASS] 2 valid request -> plausible ETA       prediction 65.4 min
+[PASS] 3 expected model version               expected v1, got v1
+[PASS] 4 batch == single, same order          batch [21.6, 129.9, 44.8] vs single [21.6, 129.9, 44.8]
+[PASS] 5 sanity: longer distance not faster   distance_km [5.0, 20.0, 60.0, 120.0] -> ETA [26.7, 65.4, 168.6, 323.3]
+[PASS] 6 sanity: more traffic not faster      traffic_index [0.0, 0.5, 1.0] -> ETA [52.6, 74.0, 95.3]
+[PASS] 7 sanity: more stops not faster        n_stops [1, 8, 20] -> ETA [48.1, 78.4, 130.3]
+[PASS] 8 invalid input -> 422                 status 422
+[PASS] 9 latency p95                          p95 5.3 ms (limit 80.0 ms)
+
+9/9 checks passed -> RELEASE ALLOWED
+
+$ python partD/smoke_eta.py --url http://127.0.0.1:8000/v1/models/eta:predict --expect-version v2 --max-p95-ms 0.5
+[PASS] 1 health endpoint                      status 200 {"status":"ok","model_version":"v1"}
+[PASS] 2 valid request -> plausible ETA       prediction 65.4 min
+[FAIL] 3 expected model version               expected v2, got v1
+[PASS] 4 batch == single, same order          batch [21.6, 129.9, 44.8] vs single [21.6, 129.9, 44.8]
+[PASS] 5 sanity: longer distance not faster   distance_km [5.0, 20.0, 60.0, 120.0] -> ETA [26.7, 65.4, 168.6, 323.3]
+[PASS] 6 sanity: more traffic not faster      traffic_index [0.0, 0.5, 1.0] -> ETA [52.6, 74.0, 95.3]
+[PASS] 7 sanity: more stops not faster        n_stops [1, 8, 20] -> ETA [48.1, 78.4, 130.3]
+[PASS] 8 invalid input -> 422                 status 422
+[FAIL] 9 latency p95                          p95 4.5 ms (limit 0.5 ms)
+
+7/9 checks passed -> RELEASE BLOCKED
+
+exit code of the negative run: 1
